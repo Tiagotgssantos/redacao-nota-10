@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Redação nota 10</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, #263c61 0%, transparent 40%),
+        linear-gradient(135deg, #0b1120, #17243a 55%, #101827);
+    color: #f1f5f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: calc(100vh - 30px);
+    background: #ffffff;
+    color: #263449;
+    padding: 22px 30px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+}
+
+h1 {
+    margin: 0 0 12px;
+    color: #172554;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.controles-texto {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 12px 0 14px;
+}
+
+.secundario {
+    border: none;
+    background: #647c96;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.secundario:hover {
+    background: #49647f;
+}
+
+.descricao {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.texto {
+    font-size: 18px;
+    line-height: 2;
+    text-align: left;
+    color: #334155;
+    padding: 20px 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.lacuna {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    margin: 0 4px;
+    max-width: 100%;
+}
+
+.resposta {
+    width: var(--largura);
+    max-width: 100%;
+    min-width: 65px;
+    padding: 5px 8px;
+    background: #dbeafe;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    color: #334155;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+    transition: 0.2s;
+}
+
+.resposta:focus {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+.resposta.correta {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+.resposta.errada {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.correcao {
+    font-size: 12px;
+    color: #dc2626;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: 3px;
+}
+
+.rodape {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.instrucao {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    background: #f1f5f9;
+    padding: 9px 13px;
+    border-radius: 8px;
+}
+
+.botoes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.acao {
+    border: none;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.acao:hover {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    transform: translateY(-2px);
+}
+
+.acao:active {
+    transform: scale(0.97);
+}
+
+.resultado {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 35, 0.75);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-conteudo {
+    background: white;
+    color: #334155;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+.modal-conteudo h2 {
+    color: #172554;
+    margin-top: 0;
+    font-size: 21px;
+}
+
+#campoTexto {
+    width: 100%;
+    min-height: 260px;
+    resize: vertical;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #334155;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    outline: none;
+}
+
+#campoTexto:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+}
+
+.dica {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 10px 0 15px;
+}
+
+.botoes-modal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.fechar-modal {
+    background: #647c96;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.salvar-modal {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.fechar-modal:hover {
+    background: #49647f;
+}
+
+.salvar-modal:hover {
+    background: #1d4ed8;
+}
+
+.texto-completo {
+    font-size: 17px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+}
+
+.aviso {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .container {
+        min-height: calc(100vh - 20px);
+        padding: 20px 15px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .texto {
+        font-size: 16px;
+        line-height: 1.9;
+        padding: 20px 10px;
+    }
+
+    .resposta {
+        font-size: 14px;
+        padding: 5px;
+    }
+
+    .rodape {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .instrucao {
+        text-align: center;
+    }
+
+    .botoes {
+        gap: 8px;
+    }
+
+    .acao {
+        flex: 1;
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .modal-conteudo {
+        padding: 18px;
+    }
+
+    #campoTexto {
+        min-height: 220px;
+    }
+
+    .botoes-modal {
+        justify-content: stretch;
+    }
+
+    .botoes-modal button {
+        flex: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Redação nota 10</h1>
+
+    <div class="controles-texto">
+
+        <button class="secundario" id="botaoAdicionar" onclick="abrirEditor()">
+            + Adicionar texto
+        </button>
+
+        <button class="secundario" id="botaoEditar" onclick="abrirEditor()" style="display:none;">
+            Editar texto
+        </button>
+
+        <button class="secundario" id="botaoLer" onclick="abrirTexto()" style="display:none;">
+            Ver texto completo
+        </button>
+
+    </div>
+
+    <p class="descricao" id="descricao">
+        Adicione um texto para começar a praticar.
+        O sistema escolherá automaticamente as palavras que serão ocultadas.
+    </p>
+
+    <div class="texto" id="texto">
+        Nenhum texto adicionado.
+    </div>
+
+    <div id="resultado" class="resultado"></div>
+
+    <div class="rodape">
+
+        <span class="instrucao" id="contador">
+            Palavras ocultas: 0
+        </span>
+
+        <div class="botoes">
+
+            <button class="acao" onclick="verificar()">
+                Verificar respostas
+            </button>
+
+            <button class="acao" onclick="sortear()">
+                Sortear novamente
+            </button>
+
+            <button class="acao" onclick="ocultarTodas()">
+                Ocultar todas
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal" id="modalEditor">
+
+    <div class="modal-conteudo">
+
+        <h2 id="tituloEditor">Adicionar texto</h2>
+
+        <p class="dica">
+            Cole abaixo qualquer parte da sua redação ou conteúdo.
+            Não precisa colocar aspas ou marcar palavras.
+            O sistema escolherá automaticamente o que será ocultado.
+        </p>
+
+        <textarea
+            id="campoTexto"
+            placeholder="Cole seu texto aqui..."
+        ></textarea>
+
+        <div id="avisoEditor" class="aviso"></div>
+
+        <div class="botoes-modal">
+
+            <button class="fechar-modal" onclick="fecharEditor()">
+                Cancelar
+            </button>
+
+            <button class="salvar-modal" onclick="salvarTexto()">
+                Salvar texto
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal" id="modalLeitura">
+
+    <div class="modal-conteudo">
+
+        <h2>Texto completo</h2>
+
+        <div class="texto-completo" id="conteudoCompleto"></div>
+
+        <div class="botoes-modal">
+
+            <button class="fechar-modal" onclick="fecharLeitura()">
+                Fechar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let conteudo = "";
+
+const texto = document.getElementById("texto");
+const contador = document.getElementById("contador");
+const resultado = document.getElementById("resultado");
+const campoTexto = document.getElementById("campoTexto");
+
+const modalEditor = document.getElementById("modalEditor");
+const modalLeitura = document.getElementById("modalLeitura");
+
+let lacunas = [];
+
+const porcentagemOcultacao = 0.30;
+const tamanhoMinimo = 4;
+
+function separarTexto(textoOriginal) {
+
+    return textoOriginal.match(
+        /\s+|[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)?|[^\s\p{L}\p{N}]+/gu
+    ) || [];
+
+}
+
+function palavraElegivel(palavra) {
+
+    const letras = palavra.match(/\p{L}/gu) || [];
+
+    return letras.length >= tamanhoMinimo;
+
+}
+
+// Mantém os acentos na comparação das respostas.
+function normalizar(valor) {
+
+    return valor
+        .trim()
+        .toLocaleLowerCase("pt-BR")
+        .normalize("NFC")
+        .replace(/\s+/g, " ");
+
+}
+
+function abrirEditor() {
+
+    campoTexto.value = conteudo;
+
+    document.getElementById("avisoEditor").textContent = "";
+
+    document.getElementById("tituloEditor").textContent =
+        conteudo ? "Editar texto" : "Adicionar texto";
+
+    modalEditor.style.display = "flex";
+
+}
+
+function fecharEditor() {
+
+    modalEditor.style.display = "none";
+
+}
+
+function salvarTexto() {
+
+    const novoTexto = campoTexto.value.trim();
+
+    const aviso = document.getElementById("avisoEditor");
+
+    if (!novoTexto) {
+
+        aviso.textContent = "Cole um texto antes de salvar.";
+        return;
+
+    }
+
+    const palavras = separarTexto(novoTexto);
+
+    const elegiveis = palavras.filter(palavraElegivel);
+
+    if (elegiveis.length === 0) {
+
+        aviso.textContent =
+            "O texto precisa ter palavras com pelo menos 4 letras.";
+
+        return;
+
+    }
+
+    conteudo = novoTexto;
+
+    fecharEditor();
+
+    document.getElementById("botaoAdicionar").style.display = "none";
+    document.getElementById("botaoEditar").style.display = "inline-block";
+    document.getElementById("botaoLer").style.display = "inline-block";
+
+    document.getElementById("descricao").textContent =
+        "Digite as palavras ocultas e clique em Verificar respostas.";
+
+    sortear();
+
+}
+
+function montarTexto(modo = "aleatorio") {
+
+    texto.innerHTML = "";
+    lacunas = [];
+
+    resultado.textContent = "";
+
+    if (!conteudo) {
+
+        texto.textContent = "Nenhum texto adicionado.";
+        atualizarContador();
+        return;
+
+    }
+
+    const partes = separarTexto(conteudo);
+
+    partes.forEach(parte => {
+
+        if (!palavraElegivel(parte)) {
+
+            texto.appendChild(
+                document.createTextNode(parte)
+            );
+
+            return;
+
+        }
+
+        const esconder = modo === "todas"
+            ? true
+            : Math.random() < porcentagemOcultacao;
+
+        if (esconder) {
+
+            const campo = document.createElement("input");
+
+            campo.type = "text";
+            campo.className = "resposta";
+            campo.autocomplete = "off";
+            campo.spellcheck = false;
+
+            campo.style.setProperty(
+                "--largura",
+                Math.min(260, Math.max(65, parte.length * 10 + 22)) + "px"
+            );
+
+            campo.setAttribute(
+                "aria-label",
+                "Digite a palavra oculta"
+            );
+
+            const grupo = document.createElement("span");
+
+            grupo.className = "lacuna";
+
+            grupo.appendChild(campo);
+            texto.appendChild(grupo);
+
+            lacunas.push({
+                campo: campo,
+                resposta: parte
+            });
+
+            campo.addEventListener("input", function() {
+
+                this.classList.remove("correta", "errada");
+
+                const correcao = grupo.querySelector(".correcao");
+
+                if (correcao) {
+                    correcao.remove();
+                }
+
+                resultado.textContent = "";
+
+            });
+
+        } else {
+
+            texto.appendChild(
+                document.createTextNode(parte)
+            );
+
+        }
+
+    });
+
+    atualizarContador();
+
+}
+
+function verificar() {
+
+    if (!conteudo) {
+
+        resultado.textContent = "Adicione um texto primeiro.";
+        return;
+
+    }
+
+    if (lacunas.length === 0) {
+
+        resultado.textContent = "Não há palavras ocultas.";
+        return;
+
+    }
+
+    let acertos = 0;
+
+    lacunas.forEach(item => {
+
+        const campo = item.campo;
+
+        const respostaUsuario = normalizar(campo.value);
+        const respostaCorreta = normalizar(item.resposta);
+
+        campo.classList.remove("correta", "errada");
+
+        const grupo = campo.parentElement;
+
+        const correcaoAnterior = grupo.querySelector(".correcao");
+
+        if (correcaoAnterior) {
+            correcaoAnterior.remove();
+        }
+
+        if (
+            respostaUsuario !== "" &&
+            respostaUsuario === respostaCorreta
+        ) {
+
+            campo.classList.add("correta");
+            acertos++;
+
+        } else {
+
+            campo.classList.add("errada");
+
+            const mensagem = document.createElement("span");
+
+            mensagem.className = "correcao";
+            mensagem.textContent = "Resposta: " + item.resposta;
+
+            grupo.appendChild(mensagem);
+
+        }
+
+    });
+
+    resultado.textContent =
+        "Resultado: " + acertos + " de " + lacunas.length +
+        " palavras corretas.";
+
+}
+
+function sortear() {
+
+    if (!conteudo) {
+
+        resultado.textContent = "Adicione um texto primeiro.";
+        return;
+
+    }
+
+    montarTexto("aleatorio");
+
+}
+
+function ocultarTodas() {
+
+    if (!conteudo) {
+
+        resultado.textContent = "Adicione um texto primeiro.";
+        return;
+
+    }
+
+    montarTexto("todas");
+
+}
+
+function atualizarContador() {
+
+    contador.textContent =
+        "Palavras ocultas: " + lacunas.length;
+
+}
+
+function abrirTexto() {
+
+    if (!conteudo) return;
+
+    document.getElementById("conteudoCompleto").textContent =
+        conteudo;
+
+    modalLeitura.style.display = "flex";
+
+}
+
+function fecharLeitura() {
+
+    modalLeitura.style.display = "none";
+
+}
+
+modalEditor.addEventListener("click", function(event) {
+
+    if (event.target === modalEditor) {
+        fecharEditor();
+    }
+
+});
+
+modalLeitura.addEventListener("click", function(event) {
+
+    if (event.target === modalLeitura) {
+        fecharLeitura();
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        fecharEditor();
+        fecharLeitura();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
